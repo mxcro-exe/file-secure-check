@@ -1,176 +1,72 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SentinelVault: local-first file screening and IndexedDB storage" width="100%">
+<img src="assets/banner.svg" alt="SentinelVault file-secure-check forensic laser scanner banner" width="100%">
 
-<br>
+<br><br>
 
-**Local-first secure file screening, SHA-256 integrity hashing, AI metadata inspection, and encrypted browser storage (`SentinelVault v1.0`).**
-
-![SentinelVault](https://img.shields.io/badge/SentinelVault-v1.0_UI_Showcase-2563EB?style=for-the-badge)
-![Storage](https://img.shields.io/badge/Storage-IndexedDB_Local--First-0F766E?style=for-the-badge)
-![Hashing](https://img.shields.io/badge/Hashing-SHA--256-D97706?style=for-the-badge)
-![Repo Status](https://img.shields.io/badge/Repo-Docs_%2B_UI_Preview-7C3AED?style=for-the-badge)
-
-[**💡 Overview**](#-overview) &nbsp;•&nbsp; [**✨ Features**](#-features) &nbsp;•&nbsp; [**🖼️ UI Preview**](#-ui-preview) &nbsp;•&nbsp; [**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**🧩 Architecture**](#-architecture)
+`SentinelVault v1.0` &nbsp;·&nbsp; `Local-First Screening` &nbsp;·&nbsp; `Max 10.00 MB` &nbsp;·&nbsp; `10 Blocked Ext` &nbsp;·&nbsp; `SHA-256` &nbsp;·&nbsp; `IndexedDB`
 
 </div>
 
 ---
 
-## 💡 Overview
+## Live UI Preview (`SentinelVault v1.0`)
 
-**SentinelVault** (`file-secure-check`) is a privacy-focused, local-first secure file storage and security analysis interface designed to validate uploads, inspect metadata anomalies, compute cryptographic hashes, and keep user files inside local browser storage (`IndexedDB`).
+<div align="center">
+  <br>
+  <a href="Screenshot%202026-08-12%20001516.png">
+    <img src="Screenshot%202026-08-12%20001516.png" alt="SentinelVault v1.0 UI screenshot showing Upload Secured Files, DROP & SCAN, Security Status, Secured Files Dashboard, and Encrypted Tunnel" width="92%">
+  </a>
+  <p><sub>Captured from the <code>mxcro.netlify.app</code> deployment preview (<a href="Screenshot%202026-08-12%20001516.png"><code>Screenshot 2026-08-12 001516.png</code></a>): <b>Upload Secured Files</b>, <b>DROP and SCAN</b> dropzone, <b>Security Status</b> telemetry, <b>Secured Files Dashboard</b> (<code>ii.pine</code> &amp; <code>smc_bot.log</code> marked <code>SAFE</code>), and local <b>Encrypted Tunnel</b> (<code>IndexedDB</code>).</sub></p>
+</div>
 
 > [!NOTE]
-> **Repository Scope:** This repository currently contains the `SentinelVault v1.0` documentation and live UI capture (`Screenshot 2026-08-12 001516.png` from the `mxcro.netlify.app` deployment preview). Frontend application source files (`src/`, `package.json`) are not yet committed to this repository.
+> **Repository Scope:** This repository currently holds the **specifications and live UI screenshot preview** for `SentinelVault v1.0` (`README.md`, `assets/banner.svg`, and `Screenshot 2026-08-12 001516.png`). Frontend application source files (`src/`, `package.json`) have not been pushed here yet.
 
 ---
 
-## 🧭 File Security & Screening Flow
+## Five-Gate Screening Pipeline
 
 ```mermaid
-flowchart LR
-    A(["📂 Choose / Drop File<br/>Max 10.00 MB"]) --> B(["🚧 Extension & Size Gate<br/>10 Blocked Types"])
-    B -->|"Allowed"| C(["🔍 Real-Time Scanning<br/>Malware & Script Check"])
-    B -->|"Rejected"| X(["🛑 Blocked & Logged<br/>Security Status"])
-    C --> D(["🧠 AI Metadata Analysis<br/>Anomaly Inspection"])
-    D --> E(["#️⃣ Hash Verification<br/>SHA-256 & Reputation"])
-    E -->|"SAFE"| F(["🔐 Encrypted Tunnel<br/>Local IndexedDB Vault"])
-    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
-    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
-    classDef red fill:#dc2626,stroke:#fca5a5,color:#fff
-    class A,B blue
-    class C amber
-    class D,E violet
-    class F teal
-    class X red
+flowchart TD
+    G1["Gate 1: File Drop — Choose Files or DROP and SCAN"] --> G2{"Gate 2: Size up to 10.00 MB?"}
+    G2 -->|"Over Limit"| R1["Rejected — Exceeds 10.00 MB Cap"]
+    G2 -->|"Within Cap"| G3{"Gate 3: Extension Blocklist — 10 Blocked Types?"}
+    G3 -->|"Blocked Type"| R2["Rejected — Dangerous Extension Blocked"]
+    G3 -->|"Allowed Type"| G4["Gate 4: SHA-256 + Metadata — Hash Reputation + AI Inspection"]
+    G4 -->|"Anomaly Found"| R3["Flagged — Logged to Security Logs"]
+    G4 -->|"SAFE Verdict"| G5["Gate 5: Encrypted IndexedDB — Local Browser Tunnel"]
+
+    style G1 fill:#0F172A,stroke:#818CF8,color:#E0E7FF
+    style G2 fill:#111827,stroke:#6366F1,color:#C7D2FE
+    style G3 fill:#111827,stroke:#22D3EE,color:#CFFAFE
+    style G4 fill:#0B1B26,stroke:#38BDF8,color:#E0F2FE
+    style G5 fill:#064E3B,stroke:#10B981,color:#ECFDF5
+    style R1 fill:#4C0519,stroke:#F43F5E,color:#FFE4E6
+    style R2 fill:#4C0519,stroke:#F43F5E,color:#FFE4E6
+    style R3 fill:#451A03,stroke:#F59E0B,color:#FEF3C7
 ```
 
 ---
 
-## ✨ Features
+## Observed UI Telemetry & Guardrails
 
-### 🔒 Documented & Previewed Security Controls
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### 🛡️ Real-Time File Screening (`ACTIVE`)
-Screens dropped or selected files for malware signatures and suspicious embedded scripts before admitting them into the Secured Files Dashboard.
-
-</td>
-<td width="50%" valign="top">
-
-#### 🧠 AI Metadata Analysis (`ENABLED`)
-Inspects file metadata for anomalous or suspicious characteristics and displays per-file verdicts (e.g., `SAFE` status cards) right in the vault dashboard.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### #️⃣ Cryptographic Hashing & Reputation (`ONLINE`)
-Computes `SHA-256` file digests for integrity validation alongside hash reputation checks (and MD5 digest preview on stored file cards).
-
-</td>
-<td width="50%" valign="top">
-
-#### 🚧 Extension & Size Enforcement
-Enforces strict ingestion limits (`10` blocked dangerous file extension types and a `10.00 MB` maximum upload size cap).
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 🔐 Local-First Encrypted Tunnel (`IndexedDB`)
-Retains uploaded file data locally inside encrypted browser `IndexedDB` storage rather than persisting sensitive payloads on external servers.
-
-</td>
-<td width="50%" valign="top">
-
-#### 📜 Centralized Dashboard & Security Logs
-Provides repository search, security posture indicators (`System Secure` / `ALL SYSTEMS NOMINAL`), and an integrated **View Security Logs** audit drawer.
-
-</td>
-</tr>
-</table>
-
-### 📋 Module Reference
-
-| Module | Documented Role | Observed Controls |
+| Interface Panel | Observed State / Controls | Enforced Constraint |
 | :--- | :--- | :--- |
-| **Upload Secured Files** | Controlled ingestion via button or `DROP & SCAN` zone | `Choose Files to Secure`, `10.00 MB` limit |
-| **Threat Mitigation** | Pre-storage validation and risk filtering | `10` blocked extension types, malware/script scan |
-| **Security Status** | Live telemetry panel for active protections | Real-time Scanning, AI Metadata Analysis, Hash Reputation |
-| **Secured Files Dashboard** | Per-file cards with classification & digest summary | `SAFE` badges, AI Analysis summary, file size & date |
-| **Encrypted Tunnel** | Local browser persistence & audit visibility | Browser `IndexedDB` storage + `VIEW SECURITY LOGS` |
+| **Upload Secured Files** | `Choose Files to Secure` button &amp; `DROP and SCAN` dropzone | Automated malware, script &amp; AI anomaly scan |
+| **Security Status** | `Real-time Scanning` (`ACTIVE`), `AI Metadata Analysis` (`ENABLED`), `Hash Reputation Check` (`ONLINE`) | Live top-bar `System Secure` indicator |
+| **Threat Mitigation** | Pre-admission ruleset panel | `10 types` blocked extensions · `10.00 MB` max size · `SHA-256` hashing |
+| **Secured Files Dashboard** | Card grid with `SAFE` badges, AI Analysis summary, file size &amp; MD5 preview | Searchable via `Search secure repository...` |
+| **Encrypted Tunnel** | Local browser storage panel + `VIEW SECURITY LOGS` trigger | Persisted in `IndexedDB` (anonymous metadata only leaves device) |
 
 ---
 
-## 🖼️ UI Preview
-
-Captured from the `SentinelVault v1.0` deployment preview (`Screenshot 2026-08-12 001516.png`):
-
-![SentinelVault v1.0 UI Preview](Screenshot%202026-08-12%20001516.png)
-
----
-
-## 🚀 Quick Start
-
-Since only documentation and the UI preview screenshot are currently stored in this repository, you can clone and inspect the assets locally:
-
-```bash
-git clone https://github.com/mxcro-exe/file-secure-check.git
-cd file-secure-check
-```
-
-> [!TIP]
-> Once the frontend source code (`src/` and `package.json`) is pushed to this repository, standard Node.js setup (`npm install` and `npm run dev`) will apply.
-
----
-
-## 🧩 Architecture
-
-```mermaid
-flowchart LR
-    U["👤 User<br/>Drag & Drop / File Picker"] --> UI["🖥️ SentinelVault UI<br/>Upload Zone & Dashboard"]
-    UI --> GATE["🚧 File Security Layer<br/>10 Blocked Ext & 10 MB Cap"]
-    GATE --> SCAN["🔎 Analysis Layer<br/>Malware Scan, AI Metadata & SHA-256"]
-    SCAN -->|"SAFE"| DB["💾 Browser IndexedDB<br/>Local Encrypted Tunnel"]
-    SCAN --> LOG["📜 Security Logs<br/>Threat Status & Audit Trail"]
-    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
-    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
-    class U,UI blue
-    class GATE amber
-    class SCAN violet
-    class DB,LOG teal
-```
-
-<details>
-<summary><b>📁 Project Structure</b></summary>
-
-<br>
+## Committed Repository Files
 
 ```text
 file-secure-check/
 ├── assets/
-│   └── banner.svg                   # Custom 1200x360 SentinelVault SVG banner
-├── Screenshot 2026-08-12 001516.png # SentinelVault v1.0 UI dashboard preview
-└── README.md                        # Documentation, flow diagrams, and UI overview
+│   └── banner.svg                    # 1200x360 forensic scanner SVG header
+├── Screenshot 2026-08-12 001516.png  # SentinelVault v1.0 UI capture
+└── README.md
 ```
-
-</details>
-
----
-
-<div align="center">
-
-**SentinelVault — Security First • Privacy Focused • Local-First** 🔐
-
-</div>
