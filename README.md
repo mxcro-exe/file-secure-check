@@ -1,266 +1,176 @@
 <div align="center">
 
-# 🔐 SentinelVault
+<img src="assets/banner.svg" alt="SentinelVault: local-first file screening and IndexedDB storage" width="100%">
 
-### Enterprise-Grade Secure File Storage & Security Analysis Platform
+<br>
 
-Securely upload, analyze, hash, and manage sensitive files through a privacy-focused security interface with malware screening, metadata analysis, hash verification, and local encrypted browser storage.
+**Local-first secure file screening, SHA-256 integrity hashing, AI metadata inspection, and encrypted browser storage (`SentinelVault v1.0`).**
 
-**Security First • Privacy Focused • Local-First Architecture**
+![SentinelVault](https://img.shields.io/badge/SentinelVault-v1.0_UI_Showcase-2563EB?style=for-the-badge)
+![Storage](https://img.shields.io/badge/Storage-IndexedDB_Local--First-0F766E?style=for-the-badge)
+![Hashing](https://img.shields.io/badge/Hashing-SHA--256-D97706?style=for-the-badge)
+![Repo Status](https://img.shields.io/badge/Repo-Docs_%2B_UI_Preview-7C3AED?style=for-the-badge)
 
----
-
-![Security](https://img.shields.io/badge/Security-First-5B4BFF?style=for-the-badge)
-![Privacy](https://img.shields.io/badge/Privacy-Local--First-00C896?style=for-the-badge)
-![Hashing](https://img.shields.io/badge/Hashing-SHA--256-FFB000?style=for-the-badge)
-![Storage](https://img.shields.io/badge/Storage-IndexedDB-4C8BF5?style=for-the-badge)
+[**💡 Overview**](#-overview) &nbsp;•&nbsp; [**✨ Features**](#-features) &nbsp;•&nbsp; [**🖼️ UI Preview**](#-ui-preview) &nbsp;•&nbsp; [**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**🧩 Architecture**](#-architecture)
 
 </div>
 
 ---
 
-# Overview
+## 💡 Overview
 
-**SentinelVault** is a security-focused file storage and analysis platform designed to provide a controlled environment for uploading, inspecting, and securely storing sensitive files.
+**SentinelVault** (`file-secure-check`) is a privacy-focused, local-first secure file storage and security analysis interface designed to validate uploads, inspect metadata anomalies, compute cryptographic hashes, and keep user files inside local browser storage (`IndexedDB`).
 
-The platform combines file security checks, hash-based integrity verification, metadata analysis, threat mitigation controls, and local browser storage into a unified security dashboard.
-
-The system is designed around a **privacy-first approach**, where uploaded data can remain within the user's local browser storage instead of being transmitted to an external server.
-
-### Core Objectives
-
-- Secure sensitive file uploads
-- Detect potentially dangerous file types
-- Perform security-oriented file analysis
-- Generate cryptographic file hashes
-- Provide file integrity information
-- Maintain a centralized secure-file dashboard
-- Store uploaded data locally using browser storage
-- Provide security status and threat-mitigation visibility
+> [!NOTE]
+> **Repository Scope:** This repository currently contains the `SentinelVault v1.0` documentation and live UI capture (`Screenshot 2026-08-12 001516.png` from the `mxcro.netlify.app` deployment preview). Frontend application source files (`src/`, `package.json`) are not yet committed to this repository.
 
 ---
 
-# Key Features
+## 🧭 File Security & Screening Flow
 
-| Module | Description | Security Purpose |
-|---|---|---|
-| Secure File Upload | Upload files through a dedicated security interface | Controlled file ingestion |
-| File Scanning | Performs security-oriented checks on uploaded files | Threat detection |
-| AI Metadata Analysis | Analyzes file metadata for suspicious characteristics | Anomaly identification |
-| Hash Reputation Check | Uses file hashes as part of integrity/reputation analysis | File verification |
-| SHA-256 Hashing | Generates cryptographic hashes for uploaded files | Integrity validation |
-| Extension Blocking | Restricts potentially dangerous file extensions | Threat mitigation |
-| File Size Control | Enforces a maximum upload size | Resource protection |
-| Secure File Dashboard | Displays stored files and their security status | Centralized visibility |
-| Local Browser Storage | Stores uploaded information locally using IndexedDB | Privacy protection |
-| Security Logs | Provides access to security-related activity | Auditing |
-| Threat Status | Displays current security-control states | Security monitoring |
-
----
-
-# Security Capabilities
-
-SentinelVault provides multiple layers of protection around uploaded files.
-
-### Real-Time Scanning
-
-Uploaded files are subjected to security checks before being treated as trusted content.
-
-### AI Metadata Analysis
-
-File metadata can be analyzed to identify unusual or suspicious characteristics.
-
-### Hash Reputation
-
-Cryptographic hashes provide a consistent representation of file contents that can be used for integrity and reputation checks.
-
-### Extension Protection
-
-Potentially dangerous file extensions can be blocked before the file enters the secure storage workflow.
-
-### File Size Enforcement
-
-A maximum file size helps reduce excessive resource consumption and limits oversized uploads.
-
-### Local-First Storage
-
-The platform uses browser-based storage so that sensitive information can remain on the user's device.
+```mermaid
+flowchart LR
+    A(["📂 Choose / Drop File<br/>Max 10.00 MB"]) --> B(["🚧 Extension & Size Gate<br/>10 Blocked Types"])
+    B -->|"Allowed"| C(["🔍 Real-Time Scanning<br/>Malware & Script Check"])
+    B -->|"Rejected"| X(["🛑 Blocked & Logged<br/>Security Status"])
+    C --> D(["🧠 AI Metadata Analysis<br/>Anomaly Inspection"])
+    D --> E(["#️⃣ Hash Verification<br/>SHA-256 & Reputation"])
+    E -->|"SAFE"| F(["🔐 Encrypted Tunnel<br/>Local IndexedDB Vault"])
+    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
+    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
+    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
+    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
+    classDef red fill:#dc2626,stroke:#fca5a5,color:#fff
+    class A,B blue
+    class C amber
+    class D,E violet
+    class F teal
+    class X red
+```
 
 ---
 
-# Architecture
+## ✨ Features
 
-The current platform follows a local-first security workflow.
+### 🔒 Documented & Previewed Security Controls
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🛡️ Real-Time File Screening (`ACTIVE`)
+Screens dropped or selected files for malware signatures and suspicious embedded scripts before admitting them into the Secured Files Dashboard.
+
+</td>
+<td width="50%" valign="top">
+
+#### 🧠 AI Metadata Analysis (`ENABLED`)
+Inspects file metadata for anomalous or suspicious characteristics and displays per-file verdicts (e.g., `SAFE` status cards) right in the vault dashboard.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### #️⃣ Cryptographic Hashing & Reputation (`ONLINE`)
+Computes `SHA-256` file digests for integrity validation alongside hash reputation checks (and MD5 digest preview on stored file cards).
+
+</td>
+<td width="50%" valign="top">
+
+#### 🚧 Extension & Size Enforcement
+Enforces strict ingestion limits (`10` blocked dangerous file extension types and a `10.00 MB` maximum upload size cap).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### 🔐 Local-First Encrypted Tunnel (`IndexedDB`)
+Retains uploaded file data locally inside encrypted browser `IndexedDB` storage rather than persisting sensitive payloads on external servers.
+
+</td>
+<td width="50%" valign="top">
+
+#### 📜 Centralized Dashboard & Security Logs
+Provides repository search, security posture indicators (`System Secure` / `ALL SYSTEMS NOMINAL`), and an integrated **View Security Logs** audit drawer.
+
+</td>
+</tr>
+</table>
+
+### 📋 Module Reference
+
+| Module | Documented Role | Observed Controls |
+| :--- | :--- | :--- |
+| **Upload Secured Files** | Controlled ingestion via button or `DROP & SCAN` zone | `Choose Files to Secure`, `10.00 MB` limit |
+| **Threat Mitigation** | Pre-storage validation and risk filtering | `10` blocked extension types, malware/script scan |
+| **Security Status** | Live telemetry panel for active protections | Real-time Scanning, AI Metadata Analysis, Hash Reputation |
+| **Secured Files Dashboard** | Per-file cards with classification & digest summary | `SAFE` badges, AI Analysis summary, file size & date |
+| **Encrypted Tunnel** | Local browser persistence & audit visibility | Browser `IndexedDB` storage + `VIEW SECURITY LOGS` |
+
+---
+
+## 🖼️ UI Preview
+
+Captured from the `SentinelVault v1.0` deployment preview (`Screenshot 2026-08-12 001516.png`):
+
+![SentinelVault v1.0 UI Preview](Screenshot%202026-08-12%20001516.png)
+
+---
+
+## 🚀 Quick Start
+
+Since only documentation and the UI preview screenshot are currently stored in this repository, you can clone and inspect the assets locally:
+
+```bash
+git clone https://github.com/mxcro-exe/file-secure-check.git
+cd file-secure-check
+```
+
+> [!TIP]
+> Once the frontend source code (`src/` and `package.json`) is pushed to this repository, standard Node.js setup (`npm install` and `npm run dev`) will apply.
+
+---
+
+## 🧩 Architecture
+
+```mermaid
+flowchart LR
+    U["👤 User<br/>Drag & Drop / File Picker"] --> UI["🖥️ SentinelVault UI<br/>Upload Zone & Dashboard"]
+    UI --> GATE["🚧 File Security Layer<br/>10 Blocked Ext & 10 MB Cap"]
+    GATE --> SCAN["🔎 Analysis Layer<br/>Malware Scan, AI Metadata & SHA-256"]
+    SCAN -->|"SAFE"| DB["💾 Browser IndexedDB<br/>Local Encrypted Tunnel"]
+    SCAN --> LOG["📜 Security Logs<br/>Threat Status & Audit Trail"]
+    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
+    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
+    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
+    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
+    class U,UI blue
+    class GATE amber
+    class SCAN violet
+    class DB,LOG teal
+```
+
+<details>
+<summary><b>📁 Project Structure</b></summary>
+
+<br>
 
 ```text
-┌──────────────────────────────────────────────────────────────┐
-│                         USER                                 │
-│                 Secure File Management                       │
-└────────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│                    SENTINELVAULT UI                          │
-│                                                              │
-│  Secure Upload • Dashboard • Security Status • Security Logs │
-└────────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│                     FILE SECURITY LAYER                      │
-│                                                              │
-│  Extension Check • Size Validation • File Scanning           │
-└────────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│                    ANALYSIS LAYER                            │
-│                                                              │
-│  Metadata Analysis • Hash Generation • Reputation Check      │
-└────────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│                     SECURE STORAGE                           │
-│                                                              │
-│                    Browser IndexedDB                         │
-│                                                              │
-│                Local Device Storage                          │
-└──────────────────────────────────────────────────────────────┘
+file-secure-check/
+├── assets/
+│   └── banner.svg                   # Custom 1200x360 SentinelVault SVG banner
+├── Screenshot 2026-08-12 001516.png # SentinelVault v1.0 UI dashboard preview
+└── README.md                        # Documentation, flow diagrams, and UI overview
+```
 
+</details>
 
+---
 
-                         File Upload
-                              │
-                              ▼
-                   ┌────────────────────┐
-                   │ File Validation    │
-                   └─────────┬──────────┘
-                             │
-                  ┌──────────┴──────────┐
-                  │                     │
-                  ▼                     ▼
-          Extension Check        Size Validation
-                  │                     │
-                  └──────────┬──────────┘
-                             │
-                             ▼
-                   ┌────────────────────┐
-                   │ Security Scanning  │
-                   └─────────┬──────────┘
-                             │
-                             ▼
-                   ┌────────────────────┐
-                   │ Metadata Analysis  │
-                   └─────────┬──────────┘
-                             │
-                             ▼
-                   ┌────────────────────┐
-                   │ SHA-256 Hashing    │
-                   └─────────┬──────────┘
-                             │
-                             ▼
-                   ┌────────────────────┐
-                   │ Security Decision  │
-                   └─────────┬──────────┘
-                             │
-                   ┌─────────┴─────────┐
-                   │                   │
-                   ▼                   ▼
-                BLOCKED              SAFE
-                   │                   │
-                   │                   ▼
-                   │          ┌─────────────────┐
-                   │          │ IndexedDB       │
-                   │          │ Local Storage   │
-                   │          └─────────────────┘
-                   │
-                   ▼
-             Security Status
+<div align="center">
 
+**SentinelVault — Security First • Privacy Focused • Local-First** 🔐
 
-
-Installation & Setup
-Prerequisites
-
-The exact runtime requirements depend on the implementation in the repository.
-
-Before running the project, verify the repository's package/configuration files for the required runtime and dependencies.
-
-Typical requirements for a browser-based implementation may include:
-
-Modern Web Browser
-Node.js
-npm
-1. Clone Repository
-git clone <YOUR_REPOSITORY_URL>
-cd SentinelVault
-2. Install Dependencies
-
-If the project contains a package.json file:
-
-npm install
-3. Start Development Server
-
-Use the development command defined in the project's package.json.
-
-For a standard frontend configuration:
-
-npm run dev
-4. Open Application
-
-Open the local development URL shown by the development server.
-
-Example:
-
-http://localhost:5173
-
-Replace the command and port with the actual repository configuration if different.
-
-Usage
-Secure a File
-1. Open SentinelVault
-        ↓
-2. Select "Choose Files to Secure"
-        ↓
-3. Select the required file
-        ↓
-4. File validation begins
-        ↓
-5. Security scanning
-        ↓
-6. Metadata analysis
-        ↓
-7. SHA-256 hash generation
-        ↓
-8. Security classification
-        ↓
-9. Safe files appear in the dashboard
-
-
-SentinelVault/
-│
-├── src/
-│   ├── components/
-│   │   ├── FileUpload/
-│   │   ├── SecurityStatus/
-│   │   ├── FileDashboard/
-│   │   └── SecurityLogs/
-│   │
-│   ├── services/
-│   │   ├── scanner/
-│   │   ├── hashing/
-│   │   ├── metadata/
-│   │   └── storage/
-│   │
-│   ├── utils/
-│   │   ├── validation/
-│   │   └── security/
-│   │
-│   └── app/
-│
-├── public/
-│
-├── package.json
-├── README.md
-└── ...
+</div>
